@@ -4,6 +4,8 @@ Reproducible audit of 6 Meta Ads Model Context Protocol (MCP) servers checked on
 
 > **Disclosure:** [Plainrouter](https://plainrouter.com) maintains this repository and is included in the comparison. Open-source counts come from pinned public commits via [`scripts/audit.mjs`](./scripts/audit.mjs). Meta Official Ads MCP counts come from an authenticated live connector tool inventory captured on 2026-11-25 plus a live `WWW-Authenticate` OAuth scope probe, archived in [`data/meta-official-ads-mcp-2026-11-25.json`](./data/meta-official-ads-mcp-2026-11-25.json). If a maintainer updates tools or approval gates, please open a PR or issue.
 
+**Full benchmark report & write-safety analysis:** [Meta Ads MCP Server Benchmark (7 servers compared)](https://plainrouter.com/library/meta-ads-mcp-benchmark)
+
 ## Summary Table (Checked 2026-11-24 / 2026-11-25)
 
 | Server | Source / Version | Lang / Hosting | Total Tools | Write Tools | Delete Tools | Approx. Def Tokens | Direct Live Spend / Activation Writes | Approval Queue & Audit Receipts | Independent First-Party Arrival Counts |
@@ -50,6 +52,7 @@ node scripts/audit.mjs
 
 ## Related Guides
 
+- [Meta Ads MCP Server Benchmark (7 servers compared)](https://plainrouter.com/library/meta-ads-mcp-benchmark)
 - [Meta Ads MCP options compared](https://plainrouter.com/library/meta-ads-mcp-options)
 - [Plainrouter MCP tools reference](https://plainrouter.com/docs/mcp/tools)
 - [Governance modes: Ask, Custom, and Full](https://plainrouter.com/docs/actions/policies-and-safety)
