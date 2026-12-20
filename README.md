@@ -1,4 +1,4 @@
-# Meta Ads MCP Server Benchmarks (Tool Count, Schema Footprint & Write Safety)
+# Meta Ads MCP Server Benchmark: Approvals, Tool Count & Schema Bloat (Claude Code, Cursor & Codex)
 
 Reproducible audit of 6 Meta Ads Model Context Protocol (MCP) servers checked on **2026-11-24 / 2026-11-25**: Meta's official Ads MCP (`https://mcp.facebook.com/ads`, live 111-tool authenticated inventory), four public GitHub Meta Ads MCP repositories (pinned commits), and Plainrouter's hosted MCP server (`v0.4.2`).
 
@@ -23,6 +23,15 @@ Reproducible audit of 6 Meta Ads Model Context Protocol (MCP) servers checked on
 2. **Tool surface size varies 4.6x across all 6 servers (40 to 185 tools).** Loading 111 to 185 raw API tools into a single MCP session significantly increases context overhead on every turn.
 3. **Direct delete and live-spend writes are widespread.** Four of the six servers (`mikusnuz`, `armavita`, `oliverames`, and Meta Official Ads MCP) expose 6 to 12 explicit delete tools directly to the model, and none of the non-Plainrouter servers provide an external human approval inbox with stored decision receipts.
 4. **Ad-platform MCPs do not verify first-party conversion pipelines.** Even Meta Official Ads MCP's 14 dataset/pixel tools only report Meta's side of the fence, not independent first-party site arrivals or backend revenue reconciliation. Teams can connect Meta Official Ads MCP (with write/delete tools disabled) alongside Plainrouter in the same client.
+
+## Quick Pick for Claude Code, Cursor, and Codex
+
+- **Need server-side approval queues, decision receipts, and independent conversion counts?** Connect [Plainrouter MCP](https://plainrouter.com/solutions/meta-ads-mcp) (`https://plainrouter.com/mcp`, `Ask` / `Custom` / `Full` governance modes, 0 delete tools, paginated 15 tools/page):
+  - **Claude Code:** `claude mcp add --transport http plainrouter https://plainrouter.com/mcp`
+  - **Cursor (`.cursor/mcp.json`):** `{"mcpServers":{"plainrouter":{"url":"https://plainrouter.com/mcp"}}}`
+  - **Codex:** `codex mcp add plainrouter --url https://plainrouter.com/mcp && codex mcp login plainrouter`
+- **Need Meta-side peer benchmarks and read-only auction diagnostics?** Connect **Meta Official Ads MCP** (`https://mcp.facebook.com/ads`) with write/delete tools disabled in Business Manager. You can run both servers side-by-side in the same client.
+- **Want a lean self-hosted Python wrapper?** `pipeboard-co/meta-ads-mcp` has the smallest open-source footprint (40 tools, 0 delete tools), with client-side confirmations rather than a server-side approval queue.
 
 ## Meta Official Ads MCP Breakdown by Domain (111 Live Tools)
 
